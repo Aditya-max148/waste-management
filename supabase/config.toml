@@ -1,0 +1,7 @@
+project_id = "izibkwggwyzzjrsmuxcb"
+
+[functions.detect-garbage]
+verify_jwt = true
+
+[functions.generate-craft-image]
+verify_jwt = true

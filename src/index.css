@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Neo-Brutalist Eco Theme */
+    --background: 40 30% 95%; /* Warm cream */
+    --foreground: 30 15% 15%; /* Dark brown */
+
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 30 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 15% 15%;
+
+    --primary: 145 60% 45%; /* Eco green */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 20% 90%; /* Light beige */
+    --secondary-foreground: 30 15% 15%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 30 15% 45%;
+
+    --accent: 25 95% 55%; /* Vibrant orange */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%; /* Black borders for neo-brutalism */
+    --input: 0 0% 100%;
+    --ring: 145 60% 45%;
+
+    --radius: 0rem; /* Sharp corners for neo-brutalism */
+
+    /* Neo-Brutalist specific tokens */
+    --border-thick: 4px;
+    --border-medium: 3px;
+    --border-thin: 2px;
+
+    /* Eco-specific colors */
+    --eco-green-light: 145 50% 65%;
+    --eco-green-dark: 145 70% 35%;
+    --eco-orange: 25 95% 55%;
+    --eco-orange-light: 25 100% 70%;
+    --eco-yellow: 45 100% 60%;
+    
+    /* Chart colors */
+    --chart-1: 145 60% 45%;
+    --chart-2: 25 95% 55%;
+    --chart-3: 45 100% 60%;
+    --chart-4: 190 60% 50%;
+    --chart-5: 280 60% 60%;
+
+    --sidebar-background: 40 30% 95%;
+    --sidebar-foreground: 30 15% 15%;
+    --sidebar-primary: 145 60% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 20% 90%;
+    --sidebar-accent-foreground: 30 15% 15%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 145 60% 45%;
+  }
+
+  .dark {
+    --background: 30 15% 12%;
+    --foreground: 40 30% 95%;
+
+    --card: 30 15% 15%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 30 15% 15%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 145 55% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 15% 20%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 30 15% 20%;
+    --muted-foreground: 40 20% 65%;
+
+    --accent: 25 95% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100%;
+    --input: 30 15% 20%;
+    --ring: 145 55% 50%;
+
+    --eco-green-light: 145 50% 60%;
+    --eco-green-dark: 145 70% 40%;
+    
+    --sidebar-background: 30 15% 12%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 145 55% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 15% 20%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 0 0% 100%;
+    --sidebar-ring: 145 55% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Neo-Brutalist utilities */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+
+  .brutalist-border {
+    @apply border-[3px] border-border;
+  }
+
+  .brutalist-border-thick {
+    @apply border-[4px] border-border;
+  }
+
+  .brutalist-shadow {
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .brutalist-shadow-lg {
+    box-shadow: 6px 6px 0 hsl(var(--border));
+  }
+}
