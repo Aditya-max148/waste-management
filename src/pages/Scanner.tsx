@@ -1,339 +1,625 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Lightbulb, Upload } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Sparkles, Lightbulb, Upload, Camera, Loader2, ScanLine, Volume2, VolumeX, X, Heart, Brain, Truck } from "lucide-react";
+import { Link as RouterLink } from "react-router-dom";
+import Navigation from "@/components/Navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { wasteIdeasData, CraftIdea } from "@/data/ideasData";
+
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const newArray = [...array];
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+};
+
+const WASTE_TYPES = [
+  { value: "plastic", label: "Plastic (bottles, bags)" },
+  { value: "glass", label: "Glass (bottles, jars)" },
+  { value: "paper", label: "Paper / Cardboard" },
+  { value: "kitchen", label: "Kitchen Waste" },
+  { value: "metal", label: "Metal (cans)" },
+  { value: "ewaste", label: "E-Waste" },
+  { value: "cloth", label: "Clothes / Fabric" },
+];
+
+const TYPE_DISPLAY_NAMES: Record<string, string> = {
+  plastic: "Plastic Waste",
+  glass: "Glass Waste",
+  paper: "Paper Waste",
+  kitchen: "Kitchen Waste",
+  metal: "Metal Waste",
+  ewaste: "Electronic Waste",
+  cloth: "Cloth Waste",
+};
 
 const WasteIdeaGenerator = () => {
-  const [image, setImage] = useState<string | null>(null);
-  const [fileName, setFileName] = useState("");
-  const [ideas, setIdeas] = useState<
-    { title: string; steps: string[]; img?: string; price?: string; video?: string }[]
-  >([]);
+  const [activeTab, setActiveTab] = useState("upload");
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [scannedImage, setScannedImage] = useState<string | null>(null);
+  const [ideas, setIdeas] = useState<CraftIdea[]>([]);
   const [detectedType, setDetectedType] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [selectedIdea, setSelectedIdea] = useState<CraftIdea | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [aiResult, setAiResult] = useState<{ waste_type: string; confidence: number } | null>(null);
 
-  // Image Upload Handler
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const synth = window.speechSynthesis;
+
+  // Load favorites
+  useEffect(() => {
+    const saved = localStorage.getItem("favoriteIdeas");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setFavorites(parsed.map((idea: CraftIdea) => idea.title));
+    }
+  }, []);
+
+  // AI Prediction
+  const predictWasteWithAI = async (imageBase64: string) => {
+    try {
+      const blob = await fetch(imageBase64).then(r => r.blob());
+      const formData = new FormData();
+      formData.append("image", blob, "waste.jpg");
+
+      const res = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      setAiResult(data);
+
+      const key = mapAIToKey(data.waste_type);
+      generateIdeas(key);
+    } catch (err) {
+      console.error(err);
+      alert("AI prediction failed. Using fallback.");
+      generateIdeas("plastic");
+    }
+  };
+
+  const mapAIToKey = (label: string): string => {
+    const l = label.toLowerCase();
+
+    // Plastic types
+    if (l.includes("plasticbottle") || l.includes("plastic bottle")) return "plasticBottles";
+    if (l.includes("plasticbag") || l.includes("plastic bag")) return "plasticBags";
+    if (l.includes("plastic")) return "plastic";
+
+    // Paper / cardboard
+    if (l.includes("cardboard")) return "cardboard";
+    if (l.includes("paper")) return "paper";
+
+    // Metal
+    if (l.includes("can")) return "Can";
+    if (l.includes("metal")) return "metal";
+
+    // Glass / ceramic
+    if (l.includes("glass")) return "glass";
+    if (l.includes("ceramic")) return "ceramic";
+
+    // Kitchen / organic
+    if (
+      l.includes("kitchen") ||
+      l.includes("food") ||
+      l.includes("banana")
+    ) return "kitchen";
+
+    // Clothes / shoes
+    if (l.includes("clothes") || l.includes("cloth")) return "clothes";
+    if (l.includes("shoes") || l.includes("shoe")) return "shoes";
+
+    // E-waste / battery
+    if (l.includes("battery")) return "battery";
+    if (l.includes("ewaste") || l.includes("electronic")) return "ewaste";
+
+    // Trash / others
+    if (l.includes("trash") || l.includes("garbage")) return "trash";
+
+    // Default fallback
+    return "plastic";
+  };
+
+
+  const generateIdeas = (typeKey: string) => {
+    setIsGenerating(true);
+    setIdeas([]);
+
+    setTimeout(() => {
+      const availableIdeas = wasteIdeasData[typeKey] || [];
+      const selected = shuffleArray(availableIdeas).slice(0, 3);
+
+      setDetectedType(TYPE_DISPLAY_NAMES[typeKey] || "Waste");
+      setIdeas(selected);
+      setIsGenerating(false);
+    }, 1500);
+  };
+
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setFileName(file.name.toLowerCase());
-      const reader = new FileReader();
-      reader.onloadend = () => setImage(reader.result as string);
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => setUploadedImage(reader.result as string);
+    reader.readAsDataURL(file);
+  };
+
+  const generateFromUpload = () => {
+    if (!uploadedImage) return;
+    setIsGenerating(true);
+    setAiResult(null);
+    predictWasteWithAI(uploadedImage);
+  };
+
+  const startCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play();
+      }
+    } catch (err) {
+      alert("Camera access denied.");
     }
   };
 
-  // Waste Type Detection
-  const detectWasteType = (name: string) => {
-    if (!name) return "unknown";
-    if (name.includes("plastic")) return "plastic";
-    if (name.includes("glass") || name.includes("bottle") || name.includes("wine")) return "glass";
-    if (name.includes("paper") || name.includes("cardboard")) return "paper";
-    if (name.includes("kitchen") || name.includes("organic") || name.includes("food")) return "kitchen";
-    if (name.includes("metal") || name.includes("tin") || name.includes("aluminium")) return "metal";
-    if (name.includes("ewaste") || name.includes("battery") || name.includes("circuit")) return "ewaste";
-    if (name.includes("cloth") || name.includes("fabric") || name.includes("jeans")) return "cloth";
-    return "unknown";
+  const capturePhoto = () => {
+    if (!videoRef.current || !canvasRef.current) return;
+    const ctx = canvasRef.current.getContext("2d")!;
+    canvasRef.current.width = videoRef.current.videoWidth;
+    canvasRef.current.height = videoRef.current.videoHeight;
+    ctx.drawImage(videoRef.current, 0, 0);
+    const img = canvasRef.current.toDataURL("image/jpeg");
+    setScannedImage(img);
+
+    const stream = videoRef.current.srcObject as MediaStream;
+    stream.getTracks().forEach(t => t.stop());
+
+    setIsGenerating(true);
+    setAiResult(null);
+    predictWasteWithAI(img);
   };
 
-  // Main Idea Generator
-  const generateIdeas = () => {
-    if (!image) return;
-
-    const typeKey = detectWasteType(fileName);
-    let type = "";
-    let ideasList: any[] = [];
-
-    switch (typeKey) {
-      case "plastic":
-        type = "Plastic Waste";
-        ideasList = [
-          {
-            title: "Plastic Bottle Planter",
-            steps: ["Cut bottle", "Punch holes", "Add soil", "Grow herbs"],
-            price: "₹80–₹150",
-            img: "https://media.istockphoto.com/id/914364394/photo/pink-funny-flowerpot.jpg?s=612x612&w=0&k=20&c=QogAeIAYKp9nA0k0VxxIAmOoboLrBv8nNvnjZshLD1M=",
-            video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Planter"
-          },
-          {
-            title: "LED Plastic Bottle Lamp",
-            steps: ["Shape bottle", "Insert LED", "Decorate"],
-            price: "₹150–₹300",
-            img: "data:image/jpeg;base64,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",
-            video: "https://www.youtube.com/results?search_query=LED+Plastic+Bottle+Lamp"
-          },
-          {
-            title: "Plastic Bottle Bird Feeder",
-            steps: ["Cut openings", "Insert wooden perch", "Fill seeds", "Hang outdoors"],
-            price: "₹60–₹150",
-            img: "https://media.istockphoto.com/id/2153338355/photo/seeds-in-bird-feeder-hunging-on-a-tree-in-forest.jpg?s=1024x1024&w=is&k=20&c=DPJ1jRz7xf0uyOQcRMolXK5cYnlMEgeMlgsPp2yy4s4=",
-            video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Bird+Feeder"
-          }
-        ];
-        break;
-
-      case "glass":
-        type = "Glass / Wine Bottle";
-        ideasList = [
-          {
-            title: "Wine Bottle Lamp",
-            steps: ["Clean bottle", "Insert fairy lights", "Decorate"],
-            price: "₹200–₹500",
-            img: "https://dornob.com/wp-content/uploads/2010/05/diy-outdoor-wine-bottle-lantern_640x.jpg",
-            video: "https://www.youtube.com/results?search_query=Wine+Bottle+Lamp"
-          },
-          {
-            title: "Glass Flower Vase",
-            steps: ["Remove labels", "Paint", "Add flowers"],
-            price: "₹250–₹400",
-            img: "https://cdn.pixabay.com/photo/2016/05/14/19/18/flowers-1392392_1280.jpg",
-            video: "https://www.youtube.com/results?search_query=Glass+Flower+Vase"
-          },
-          {
-            title: "Glass Bottle Painted Lamp",
-            steps: ["Wash bottle", "Paint patterns", "Insert string lights", "Seal cap"],
-            price: "₹300–₹500",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc4rWAqYbZj7yCWLoWLaWQ2YLpzcD4mwufiw&s",
-            video: "https://www.youtube.com/results?search_query=Glass+Bottle+Painted+Lamp"
-          },
-        ];
-        break;
-
-      case "paper":
-        type = "Paper Waste";
-        ideasList = [
-          {
-            title: "Paper Wall Art",
-            steps: ["Fold strips", "Create patterns", "Arrange on board", "Frame it"],
-            price: "₹80–₹150",
-            img: "https://cdn.pixabay.com/photo/2022/03/05/14/16/craft-7049336_1280.jpg",
-            video: "https://www.youtube.com/results?search_query=Paper+Wall+Art"
-          },
-          {
-            title: "Recycled Paper Gift Box",
-            steps: ["Blend paper pulp", "Mold into box shape", "Dry", "Decorate with paint"],
-            price: "₹120–₹220",
-            img: "https://cdn.pixabay.com/photo/2020/12/09/13/59/gifts-5817555_1280.jpg",
-            video: "https://www.youtube.com/results?search_query=Recycled+Paper+Gift+Box"
-          },
-          {
-            title: "Paper Basket",
-            steps: ["Roll strips", "Weave", "Glue", "Paint"],
-            price: "₹150–₹250",
-            img: "https://cdn.pixabay.com/photo/2022/02/13/06/59/baskets-7010479_1280.jpg",
-            video: "https://www.youtube.com/results?search_query=Paper+Basket"
-          }
-        ];
-        break;
-
-      case "kitchen":
-        type = "Kitchen Waste";
-        ideasList = [
-          {
-            title: "Compost Fertilizer",
-            steps: ["Collect peels", "Dry", "Grind", "Use for plants"],
-            price: "₹0",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo30CQP1G8565J_C23DLGhmwrQwNSf3twFWw&s",
-            video: "https://www.youtube.com/results?search_query=Compost+Fertilizer"
-          },
-          {
-            title: "Biodegradable Plant Pot",
-            steps: ["Mix peels + paper", "Mold", "Dry in sun"],
-            price: "₹50–₹120",
-            img: "https://m.media-amazon.com/images/I/71-kHePpSRL.jpg",
-            video: "https://www.youtube.com/results?search_query=Biodegradable+Plant+Pot"
-          },
-          {
-            title: "Eggshell Calcium Powder",
-            steps: ["Wash shells", "Dry", "Crush", "Grind into fine powder"],
-            price: "₹0–₹30",
-            img: "https://m.media-amazon.com/images/I/61l9TnJ0tXL._AC_UF1000,1000_QL80_.jpg",
-            video: "https://www.youtube.com/results?search_query=Eggshell+Calcium+Powder"
-          },
-        ];
-        break;
-
-      case "metal":
-        type = "Metal Waste";
-        ideasList = [
-          {
-            title: "Tin Can Pen Holder",
-            steps: ["Clean can", "Wrap jute rope", "Decorate"],
-            price: "₹100–₹200",
-            img: "https://i0.wp.com/mydisposal.com/wp-content/uploads/2019/12/Pencil_Holder_Thumbnail.jpg?fit=1280%2C720&ssl=1",
-            video: "https://www.youtube.com/results?search_query=Tin+Can+Pen+Holder"
-          },
-          {
-            title: "Aluminum Can Flower",
-            steps: ["Cut can into petals", "Shape flower", "Paint", "Attach stem"],
-            price: "₹80–₹200",
-            img: "https://content.instructables.com/FA9/GDNC/IDUQJL2C/FA9GDNCIDUQJL2C.jpg?auto=webp",
-            video: "https://www.youtube.com/results?search_query=Aluminum+Can+Flower"
-          },
-          {
-            title: "Old Key Wind Chime",
-            steps: ["Collect old keys", "Attach to ring", "Add string", "Hang outside"],
-            price: "₹120–₹250",
-            img: "https://store.svaram.org/wp-content/uploads/2021/11/Wind-Chime-Space-Small-%C2%BD-Medium-%C2%BE-Big-1-New.png",
-            video: "https://www.youtube.com/results?search_query=Old+Key+Wind+Chime"
-          },
-
-        ];
-        break;
-
-      case "ewaste":
-        type = "Electronic Waste";
-        ideasList = [
-          {
-            title: "Circuit Board Keychain",
-            steps: ["Cut PCB", "Smooth edges", "Add ring"],
-            price: "₹50–₹120",
-            img: "https://content.instructables.com/FSM/S42C/KYSPDDL8/FSMS42CKYSPDDL8.jpg?auto=webp",
-            video: "https://www.youtube.com/results?search_query=Circuit+Board+Keychain"
-          },
-          {
-            title: "CPU Wall Art",
-            steps: ["Remove CPU chip", "Polish", "Frame it"],
-            price: "₹200–₹600",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl6alPymzm9l1mdMcinVvQ2KH05LKIzk2Pnw&s",
-            video: "https://www.youtube.com/results?search_query=CPU+Wall+Art"
-          },
-          {
-            title: "Hard Disk Clock",
-            steps: ["Remove HDD cover", "Insert clock mechanism", "Fix hands", "Mount on wall"],
-            price: "₹250–₹500",
-            img: "https://i.ytimg.com/vi/Cw7SyduuSf4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDr9WrF90FDdGusRDH88JAycvvEuw",
-            video: "https://www.youtube.com/results?search_query=Hard+Disk+Clock"
-          },
-        ];
-        break;
-
-      case "cloth":
-        type = "Old Clothes / Fabric";
-        ideasList = [
-          {
-            title: "T-Shirt Tote Bag",
-            steps: ["Cut sleeves", "Tie bottom", "Make handle"],
-            price: "₹100–₹250",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh2623bDqyi-am27i7-tKPzwF61Qy3XnlaEA&s",
-            video: "https://www.youtube.com/results?search_query=T-Shirt+Tote+Bag"
-          },
-          {
-            title: "Patchwork Cushion Cover",
-            steps: ["Cut patches", "Sew", "Add zipper"],
-            price: "₹150–₹350",
-            img: "https://atrangistudio.com/cdn/shop/products/Atrangi_Studio_Patchwork_Cushion_Cover_Yellow_01.jpg?v=1733816181&width=3024",
-            video: "https://www.youtube.com/results?search_query=Patchwork+Cushion+Cover"
-          },
-          {
-            title: "Fabric Coil Basket",
-            steps: ["Cut cloth into strips", "Wrap around rope", "Coil in circles", "Stitch to hold shape"],
-            price: "₹80–₹200",
-            img: "https://i.redd.it/finished-fabric-coil-rope-basket-measures-6-5-x-15-v0-z3z1v36t3qeb1.jpg?width=3000&format=pjpg&auto=webp&s=ce9fccde6b9aadceae5147e4a1b0ff0d2cb92b29",
-            video: "https://www.youtube.com/results?search_query=Fabric+Coil+Basket"
-          }
-        ];
-        break;
-
-      default:
-        type = "Mixed Waste";
-        ideasList = [
-          {
-            title: "DIY Creative Wall Art",
-            steps: ["Sort pieces", "Glue shapes", "Frame"],
-            price: "₹120–₹250",
-            img: "https://cdn.pixabay.com/photo/2022/03/05/14/16/craft-7049336_1280.jpg",
-            video: "https://www.youtube.com/watch?v=o9X5E9OQnJE"
-          },
-        ];
+  // Voice Narration with Indian Female Voice
+  const speakIdea = (idea: CraftIdea) => {
+    if (isSpeaking) {
+      synth.cancel();
+      setIsSpeaking(false);
+      return;
     }
 
-    setDetectedType(type);
-    setIdeas(ideasList);
+    const text = `
+      ${idea.title}.
+      ${idea.details || ""}
+      Steps:
+      ${idea.steps.map((step, i) => `${i + 1}. ${step}`).join(". ")}.
+      ${idea.price ? `You can sell this for around ${idea.price}.` : ""}
+      Happy crafting!
+    `.trim();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9;
+    utterance.pitch = 1.15;
+
+    const voices = synth.getVoices();
+    let voice = voices.find(v => v.lang === "en-IN" && v.name.toLowerCase().includes("female"));
+    if (!voice) voice = voices.find(v => v.lang === "en-IN");
+    if (!voice) voice = voices.find(v => v.lang.startsWith("en") && v.name.toLowerCase().includes("female"));
+    if (voice) utterance.voice = voice;
+
+    utterance.onstart = () => setIsSpeaking(true);
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+
+    synth.speak(utterance);
   };
+
+  // Favorites
+  const toggleFavorite = (idea: CraftIdea) => {
+    const saved = JSON.parse(localStorage.getItem("favoriteIdeas") || "[]");
+    const exists = saved.find((i: CraftIdea) => i.title === idea.title);
+
+    if (exists) {
+      const filtered = saved.filter((i: CraftIdea) => i.title !== idea.title);
+      localStorage.setItem("favoriteIdeas", JSON.stringify(filtered));
+      setFavorites(filtered.map((i: CraftIdea) => i.title));
+    } else {
+      saved.push(idea);
+      localStorage.setItem("favoriteIdeas", JSON.stringify(saved));
+      setFavorites([...favorites, idea.title]);
+    }
+  };
+
+  const isFavorite = (idea: CraftIdea) => favorites.includes(idea.title);
+
+  useEffect(() => {
+    if (ideas.length > 0 && resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [ideas]);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-5xl mx-auto">
-        <Card className="p-6 text-center brutalist-border-thick brutalist-shadow">
-          <div className="flex flex-col items-center gap-4">
-            <Sparkles className="w-10 h-10 text-primary" />
-            <h2 className="text-3xl font-bold">AI Waste Craft Idea Generator</h2>
-            <p className="text-muted-foreground">
-              Upload an image of your waste and get creative recycling ideas instantly!
-            </p>
-          </div>
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+      <Navigation />
 
-          {/* Upload Section */}
-          <div className="mt-6">
-            <label className="cursor-pointer flex flex-col items-center justify-center border-2 border-dashed border-gray-300 p-6 rounded-lg hover:bg-gray-100 transition">
-              <Upload className="w-8 h-8 mb-2 text-gray-600" />
-              <span className="text-gray-700 font-medium">Click to Upload Image</span>
-              <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
-            </label>
+      <div className="container mx-auto px-4 py-12 max-w-7xl">
+        {/* Hero Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <div className="inline-flex items-center gap-3 bg-green-100 text-green-800 px-8 py-4 rounded-full text-xl font-bold mb-6 shadow-lg">
+            <Sparkles className="w-8 h-8" />
+            AI-Powered Upcycling Ideas
           </div>
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Turn Waste into <span className="text-green-600">Treasure</span>
+          </h1>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+            Upload or scan your waste — our AI detects it and gives you creative, profitable craft ideas!
+          </p>
+        </motion.div>
 
-          {image && (
-            <div className="mt-6">
-              <img
-                src={image}
-                alt="Uploaded Waste"
-                className="w-full max-h-64 object-contain rounded-lg border"
-              />
-              <Button
-                onClick={generateIdeas}
-                className="mt-4 brutalist-border bg-green-600 hover:bg-green-700"
-              >
-                <Lightbulb className="w-4 h-4 mr-2" />
-                Generate Craft Ideas
-              </Button>
+        {/* AI Detection Result */}
+        {aiResult && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="text-center mb-8"
+          >
+            <div className="inline-flex items-center gap-4 bg-white rounded-2xl px-8 py-5 shadow-xl border-2 border-green-200">
+              <Brain className="w-10 h-10 text-green-600" />
+              <div>
+                <p className="text-2xl font-bold text-gray-800">AI Detected:</p>
+                <p className="text-3xl font-bold text-green-600">
+                  {aiResult.waste_type} ({aiResult.confidence.toFixed(1)}% confidence)
+                </p>
+              </div>
             </div>
-          )}
-        </Card>
+          </motion.div>
+        )}
+
+        {/* Input Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <Card className="p-10 bg-white/90 backdrop-blur shadow-2xl rounded-3xl border border-green-100">
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
+              <TabsList className="grid w-full grid-cols-2 mb-10 h-16 text-lg font-semibold">
+                <TabsTrigger value="upload" className="rounded-xl">Upload Photo</TabsTrigger>
+                <TabsTrigger value="scanner" className="rounded-xl">
+                  <ScanLine className="w-5 h-5 mr-2" />
+                  AI Scanner
+                </TabsTrigger>
+              </TabsList>
+
+              {/* Upload Tab */}
+              <TabsContent value="upload" className="space-y-8">
+                {!uploadedImage ? (
+                  <label className="cursor-pointer block">
+                    <div className="border-4 border-dashed border-green-300 rounded-3xl p-20 hover:border-green-500 hover:bg-green-50 transition-all text-center">
+                      <Upload className="w-24 h-24 text-green-600 mx-auto mb-6" />
+                      <p className="text-3xl font-bold text-gray-800 mb-2">Click to Upload</p>
+                      <p className="text-lg text-gray-600">JPG, PNG • Max 10MB</p>
+                    </div>
+                    <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                  </label>
+                ) : (
+                  <div className="space-y-8">
+                    <img
+                      src={uploadedImage}
+                      alt="Your waste"
+                      className="w-full max-h-96 object-contain rounded-3xl shadow-2xl border-4 border-green-300"
+                    />
+                    <div className="flex gap-6">
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        onClick={() => setUploadedImage(null)}
+                        className="flex-1 text-lg font-semibold"
+                      >
+                        Change Photo
+                      </Button>
+                      <Button
+                        size="lg"
+                        onClick={generateFromUpload}
+                        disabled={isGenerating}
+                        className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-xl shadow-xl gap-4"
+                      >
+                        {isGenerating ? (
+                          <>
+                            <Loader2 className="w-8 h-8 animate-spin" />
+                            Analyzing...
+                          </>
+                        ) : (
+                          <>
+                            <Lightbulb className="w-8 h-8" />
+                            Generate Ideas
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </TabsContent>
+
+              {/* Scanner Tab */}
+              <TabsContent value="scanner" className="space-y-8">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full max-h-96 rounded-3xl border-4 border-green-300 bg-black shadow-2xl object-cover"
+                />
+                <canvas ref={canvasRef} className="hidden" />
+                <div className="flex gap-6 justify-center">
+                  <Button size="lg" onClick={startCamera} className="gap-4 text-lg font-semibold">
+                    <Camera className="w-7 h-7" />
+                    Open Camera
+                  </Button>
+                  <Button
+                    size="lg"
+                    onClick={capturePhoto}
+                    disabled={isGenerating}
+                    className="gap-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-xl shadow-xl"
+                  >
+                    <ScanLine className="w-7 h-7" />
+                    Scan Waste
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </Card>
+          <div className="my-16 px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <p className="text-lg sm:text-xl md:text-2xl text-gray-700 leading-relaxed mb-6">
+                Don&apos;t want to turn your waste into recycled products yourself?
+              </p>
+
+              <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-green-700 mb-10">
+                Just want to sell it quickly?
+              </p>
+
+              <RouterLink to="/home" className="inline-block">
+                <button
+                  className="
+          flex items-center justify-center gap-3
+          bg-gradient-to-r from-orange-500 to-red-600
+          hover:from-orange-600 hover:to-red-700
+          text-white font-semibold
+          text-base sm:text-lg md:text-xl
+          py-4 sm:py-5
+          px-6 sm:px-10
+          rounded-full
+          shadow-lg hover:shadow-xl
+          transition-all duration-300
+          focus:outline-none focus:ring-2 focus:ring-orange-300
+        "
+                >
+                  <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <span>Sell to Kabadiwala – Get Instant Cash</span>
+                </button>
+              </RouterLink>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Loading */}
+        {isGenerating && (
+          <motion.div className="text-center my-20">
+            <Loader2 className="w-20 h-20 text-green-600 animate-spin mx-auto mb-8" />
+            <p className="text-3xl font-bold text-gray-800">AI is thinking...</p>
+            <p className="text-xl text-gray-600 mt-4">Detecting waste & generating creative ideas</p>
+          </motion.div>
+        )}
 
         {/* Results */}
         {ideas.length > 0 && (
-          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ideas.map((idea, index) => (
-              <Card
-                key={index}
-                className="p-5 flex flex-col justify-between brutalist-border hover:shadow-md transition-transform hover:scale-[1.02]"
-              >
-                <div>
-                  <h4 className="text-lg font-bold mb-2">{idea.title}</h4>
+          <motion.div
+            ref={resultsRef}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-20"
+          >
+            <div className="text-center mb-12">
+              <h2 className="text-5xl font-bold text-gray-900 mb-4">
+                Creative Ideas for Your <span className="text-green-600">{detectedType}</span>
+              </h2>
+              <p className="text-xl text-gray-600">Click any idea to see full details</p>
+            </div>
 
-                  {idea.img && (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {ideas.map((idea, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2 }}
+                  whileHover={{ y: -15, scale: 1.03 }}
+                  className="cursor-pointer relative group"
+                  onClick={() => setSelectedIdea(idea)}
+                >
+                  <Card className="h-full bg-white shadow-2xl hover:shadow-3xl rounded-3xl overflow-hidden border-2 border-green-100 transition-all duration-300">
+                    {idea.img && (
+                      <div className="relative h-72 overflow-hidden">
+                        <img
+                          src={idea.img}
+                          alt={idea.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                        <div className="absolute bottom-4 left-4 text-white">
+                          <h3 className="text-2xl font-bold drop-shadow-lg">{idea.title}</h3>
+                          {idea.price && (
+                            <p className="text-xl font-semibold drop-shadow">💰 {idea.price}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-8">
+                      <ol className="space-y-4 text-gray-700">
+                        {idea.steps.slice(0, 3).map((step, i) => (
+                          <li key={i} className="flex items-start gap-4">
+                            <span className="flex-shrink-0 w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                              {i + 1}
+                            </span>
+                            <span className="text-lg">{step}</span>
+                          </li>
+                        ))}
+                        {idea.steps.length > 3 && (
+                          <li className="text-green-600 font-bold ml-14">...and more steps</li>
+                        )}
+                      </ol>
+                    </div>
+
+                    {/* Quick Favorite Button */}
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full shadow-lg"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite(idea);
+                      }}
+                    >
+                      <Heart
+                        className={`w-7 h-7 transition-all ${isFavorite(idea) ? "fill-pink-600 text-pink-600 animate-pulse" : "text-gray-600"
+                          }`}
+                      />
+                    </Button>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Full Detail Modal */}
+        <AnimatePresence>
+          {selectedIdea && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+              onClick={() => setSelectedIdea(null)}
+            >
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.9, opacity: 0 }}
+                className="bg-white rounded-3xl shadow-3xl max-w-5xl w-full max-h-[95vh] overflow-y-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="sticky top-0 bg-white border-b border-green-100 p-6 flex items-center justify-between">
+                  <h2 className="text-4xl font-bold text-gray-900">{selectedIdea.title}</h2>
+                  <Button size="icon" variant="ghost" onClick={() => setSelectedIdea(null)} className="rounded-full">
+                    <X className="w-8 h-8" />
+                  </Button>
+                </div>
+
+                <div className="p-10">
+                  {selectedIdea.img && (
                     <img
-                      src={idea.img}
-                      alt={idea.title}
-                      className="w-full h-40 object-cover rounded-lg mb-3 border"
+                      src={selectedIdea.img}
+                      alt={selectedIdea.title}
+                      className="w-full rounded-3xl shadow-2xl mb-10 max-h-96 object-contain mx-auto"
                     />
                   )}
 
-                  {idea.price && (
-                    <p className="text-green-700 font-medium mb-3">
-                      💰 Estimated Price: {idea.price}
-                    </p>
+                  {selectedIdea.price && (
+                    <div className="inline-flex items-center gap-4 bg-green-100 text-green-800 px-8 py-4 rounded-full text-3xl font-bold mb-10 shadow-lg">
+                      💰 {selectedIdea.price}
+                    </div>
                   )}
 
-                  <ol className="list-decimal ml-5 text-gray-600 space-y-1">
-                    {idea.steps.map((s, i) => (
-                      <li key={i}>{s}</li>
+                  {/* Detailed Instructions */}
+                  <div className="mb-12 bg-green-50 rounded-3xl p-8 border-2 border-green-200">
+                    <h3 className="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-4">
+                      <Lightbulb className="w-10 h-10 text-yellow-500" />
+                      How to Make It
+                    </h3>
+                    <div className="text-lg text-gray-800 leading-relaxed space-y-4">
+                      {selectedIdea.details.split('\n\n').map((para, i) => (
+                        <p key={i}>{para}</p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <h3 className="text-3xl font-bold text-gray-900 mb-8">Step-by-Step Guide</h3>
+                  <ol className="space-y-8">
+                    {selectedIdea.steps.map((step, i) => (
+                      <li key={i} className="flex items-start gap-8">
+                        <span className="flex-shrink-0 w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-lg">
+                          {i + 1}
+                        </span>
+                        <p className="text-xl text-gray-800 pt-2 flex-1">{step}</p>
+                      </li>
                     ))}
                   </ol>
 
-                  {idea.video && (
-                    <p
-                      className="text-blue-600 underline cursor-pointer mt-3"
-                      onClick={() => window.open(idea.video, "_blank")}
+                  <div className="flex flex-col sm:flex-row gap-6 mt-12">
+                    <Button
+                      size="lg"
+                      variant={isFavorite(selectedIdea) ? "default" : "outline"}
+                      className={`flex-1 gap-4 text-xl font-bold h-16 transition-all ${isFavorite(selectedIdea)
+                        ? "bg-pink-600 hover:bg-pink-700 text-white shadow-xl shadow-pink-400/50 animate-pulse"
+                        : "border-pink-400 text-pink-700 hover:bg-pink-50"
+                        }`}
+                      onClick={() => toggleFavorite(selectedIdea)}
                     >
-                      ▶️ Watch Video
-                    </p>
-                  )}
+                      <Heart className={`w-8 h-8 ${isFavorite(selectedIdea) ? "fill-current" : ""}`} />
+                      {isFavorite(selectedIdea) ? "Saved to Favorites ❤️" : "Save to Favorites"}
+                    </Button>
+
+                    <Button
+                      size="lg"
+                      className="flex-1 gap-4 bg-green-600 hover:bg-green-700 text-white font-bold text-xl h-16 shadow-xl"
+                      onClick={() => speakIdea(selectedIdea)}
+                    >
+                      {isSpeaking ? (
+                        <>
+                          <VolumeX className="w-8 h-8" />
+                          Stop Listening
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-8 h-8" />
+                          Listen
+                        </>
+                      )}
+                    </Button>
+
+                    {selectedIdea.video && (
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="flex-1 border-green-500 text-green-700 hover:bg-green-50 font-bold text-xl h-16"
+                        onClick={() => window.open(selectedIdea.video, "_blank")}
+                      >
+                        ▶️ Watch Tutorial
+                      </Button>
+                    )}
+                  </div>
                 </div>
-              </Card>
-            ))}
-          </div>
-        )}
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

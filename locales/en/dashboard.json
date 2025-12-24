@@ -1,0 +1,34 @@
+{
+  "welcome_back": "Welcome Back! 👋",
+  "welcome_sub": "Let's see how valuable your waste is today!",
+  
+  "eco_points": "Eco Points",
+  "points_week": "+25 this week",
+
+  "total_earnings": "Total Earnings",
+  "earnings_month": "+₹180 this month",
+
+  "waste_recycled": "Waste Recycled",
+  "waste_week": "3kg this week",
+
+  "quick_actions": "Quick Actions",
+  "scan_garbage": "Scan Garbage",
+  "scan_sub": "Take a photo to discover its worth",
+
+  "get_ai_ideas": "Get AI Ideas",
+  "ideas_sub": "See creative ways to upcycle",
+
+  "recent_scans": "Recent Scans",
+  "plastic_bottles": "Plastic Bottles",
+  "cardboard": "Cardboard",
+  "glass_jars": "Glass Jars",
+
+  "processed": "Processed",
+  "crafted": "Crafted",
+  "sold": "Sold",
+
+  "weekly_goal": "Weekly Recycling Goal",
+  "goal_progress": "3kg / 10kg",
+  "goal_percent": "30% Complete",
+  "goal_message": "You're doing great! 7kg more to reach your weekly goal and earn bonus points."
+}
