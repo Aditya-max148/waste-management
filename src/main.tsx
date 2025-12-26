@@ -1,14 +1,13 @@
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
-import "./index.css";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css"; // 👈 GLOBAL CSS HERE
+import { ClerkProvider } from "@clerk/clerk-react";
 
-// ADD THESE 2 LINES 👇
-import "./i18n";
-import { I18nextProvider } from "react-i18next";
-import i18n from "./i18n";
-
-createRoot(document.getElementById("root")!).render(
-  <I18nextProvider i18n={i18n}>
-    <App />
-  </I18nextProvider>
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY!}>
+      <App />
+    </ClerkProvider>
+  </React.StrictMode>
 );

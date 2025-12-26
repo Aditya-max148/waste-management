@@ -1,3 +1,4 @@
+// src/pages/WasteIdeaGenerator.tsx
 import { useState, useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -90,45 +91,31 @@ const WasteIdeaGenerator = () => {
   const mapAIToKey = (label: string): string => {
     const l = label.toLowerCase();
 
-    // Plastic types
-    if (l.includes("plasticbottle") || l.includes("plastic bottle")) return "plasticBottles";
-    if (l.includes("plasticbag") || l.includes("plastic bag")) return "plasticBags";
+    if (l.includes("plasticbottle") || l.includes("plasticbottles") || l.includes("plastic bottle")) return "plasticBottles";
+    if (l.includes("plasticbag") || l.includes("plasticbags") || l.includes("plastic bag")) return "plasticBags";
     if (l.includes("plastic")) return "plastic";
 
-    // Paper / cardboard
     if (l.includes("cardboard")) return "cardboard";
     if (l.includes("paper")) return "paper";
 
-    // Metal
     if (l.includes("can")) return "Can";
     if (l.includes("metal")) return "metal";
 
-    // Glass / ceramic
     if (l.includes("glass")) return "glass";
     if (l.includes("ceramic")) return "ceramic";
 
-    // Kitchen / organic
-    if (
-      l.includes("kitchen") ||
-      l.includes("food") ||
-      l.includes("banana")
-    ) return "kitchen";
+    if (l.includes("kitchen") || l.includes("food") || l.includes("banana")) return "kitchen";
 
-    // Clothes / shoes
     if (l.includes("clothes") || l.includes("cloth")) return "clothes";
     if (l.includes("shoes") || l.includes("shoe")) return "shoes";
 
-    // E-waste / battery
     if (l.includes("battery")) return "battery";
     if (l.includes("ewaste") || l.includes("electronic")) return "ewaste";
 
-    // Trash / others
     if (l.includes("trash") || l.includes("garbage")) return "trash";
 
-    // Default fallback
     return "plastic";
   };
-
 
   const generateIdeas = (typeKey: string) => {
     setIsGenerating(true);
@@ -189,7 +176,7 @@ const WasteIdeaGenerator = () => {
     predictWasteWithAI(img);
   };
 
-  // Voice Narration with Indian Female Voice
+  // Voice Narration
   const speakIdea = (idea: CraftIdea) => {
     if (isSpeaking) {
       synth.cancel();
@@ -248,87 +235,88 @@ const WasteIdeaGenerator = () => {
   }, [ideas]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 pb-20">
       <Navigation />
 
-      <div className="container mx-auto px-4 py-12 max-w-7xl">
-        {/* Hero Header */}
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
+        {/* Hero Header - Mobile Optimized */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-3 bg-green-100 text-green-800 px-8 py-4 rounded-full text-xl font-bold mb-6 shadow-lg">
-            <Sparkles className="w-8 h-8" />
+          <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-bold mb-4 shadow-md">
+            <Sparkles className="w-5 h-5" />
             AI-Powered Upcycling Ideas
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-4 leading-tight">
             Turn Waste into <span className="text-green-600">Treasure</span>
           </h1>
-          <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-gray-700 max-w-2xl mx-auto px-4">
             Upload or scan your waste — our AI detects it and gives you creative, profitable craft ideas!
           </p>
         </motion.div>
 
-        {/* AI Detection Result */}
+        {/* AI Detection Result - Mobile */}
         {aiResult && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center mb-8"
+            className="text-center mb-8 px-4"
           >
-            <div className="inline-flex items-center gap-4 bg-white rounded-2xl px-8 py-5 shadow-xl border-2 border-green-200">
-              <Brain className="w-10 h-10 text-green-600" />
-              <div>
-                <p className="text-2xl font-bold text-gray-800">AI Detected:</p>
-                <p className="text-3xl font-bold text-green-600">
-                  {aiResult.waste_type} ({aiResult.confidence.toFixed(1)}% confidence)
+            <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-white rounded-2xl px-6 py-4 shadow-xl border-2 border-green-200">
+              <Brain className="w-8 h-8 text-green-600" />
+              <div className="text-center sm:text-left">
+                <p className="text-lg sm:text-xl font-bold text-gray-800">AI Detected:</p>
+                <p className="text-xl sm:text-2xl font-bold text-green-600">
+                  {aiResult.waste_type} ({aiResult.confidence.toFixed(0)}%)
                 </p>
               </div>
             </div>
           </motion.div>
         )}
 
-        {/* Input Card */}
+        {/* Input Card - Fully Responsive */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
+          className="px-4"
         >
-          <Card className="p-10 bg-white/90 backdrop-blur shadow-2xl rounded-3xl border border-green-100">
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid w-full grid-cols-2 mb-10 h-16 text-lg font-semibold">
+          <Card className="p-6 sm:p-8 bg-white/90 backdrop-blur shadow-2xl rounded-3xl border border-green-100">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2 mb-6 h-14 text-sm sm:text-base">
                 <TabsTrigger value="upload" className="rounded-xl">Upload Photo</TabsTrigger>
                 <TabsTrigger value="scanner" className="rounded-xl">
-                  <ScanLine className="w-5 h-5 mr-2" />
+                  <ScanLine className="w-4 h-4 sm:w-5 sm:h-5 mr-1 sm:mr-2" />
                   AI Scanner
                 </TabsTrigger>
               </TabsList>
 
               {/* Upload Tab */}
-              <TabsContent value="upload" className="space-y-8">
+              <TabsContent value="upload" className="space-y-6">
                 {!uploadedImage ? (
                   <label className="cursor-pointer block">
-                    <div className="border-4 border-dashed border-green-300 rounded-3xl p-20 hover:border-green-500 hover:bg-green-50 transition-all text-center">
-                      <Upload className="w-24 h-24 text-green-600 mx-auto mb-6" />
-                      <p className="text-3xl font-bold text-gray-800 mb-2">Click to Upload</p>
-                      <p className="text-lg text-gray-600">JPG, PNG • Max 10MB</p>
+                    <div className="border-4 border-dashed border-green-300 rounded-3xl p-12 sm:p-16 hover:border-green-500 hover:bg-green-50 transition-all text-center">
+                      <Upload className="w-16 h-16 sm:w-20 sm:h-20 text-green-600 mx-auto mb-4" />
+                      <p className="text-xl sm:text-2xl font-bold text-gray-800 mb-2">Click to Upload</p>
+                      <p className="text-sm sm:text-base text-gray-600">JPG, PNG • Max 10MB</p>
                     </div>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                   </label>
                 ) : (
-                  <div className="space-y-8">
+                  <div className="space-y-6">
                     <img
                       src={uploadedImage}
                       alt="Your waste"
-                      className="w-full max-h-96 object-contain rounded-3xl shadow-2xl border-4 border-green-300"
+                      className="w-full max-h-80 sm:max-h-96 object-contain rounded-3xl shadow-2xl border-4 border-green-300"
                     />
-                    <div className="flex gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Button
                         variant="outline"
                         size="lg"
                         onClick={() => setUploadedImage(null)}
-                        className="flex-1 text-lg font-semibold"
+                        className="w-full text-base sm:text-lg font-semibold py-6"
                       >
                         Change Photo
                       </Button>
@@ -336,16 +324,16 @@ const WasteIdeaGenerator = () => {
                         size="lg"
                         onClick={generateFromUpload}
                         disabled={isGenerating}
-                        className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-xl shadow-xl gap-4"
+                        className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-base sm:text-lg shadow-xl gap-3 py-6"
                       >
                         {isGenerating ? (
                           <>
-                            <Loader2 className="w-8 h-8 animate-spin" />
+                            <Loader2 className="w-6 h-6 animate-spin" />
                             Analyzing...
                           </>
                         ) : (
                           <>
-                            <Lightbulb className="w-8 h-8" />
+                            <Lightbulb className="w-6 h-6" />
                             Generate Ideas
                           </>
                         )}
@@ -356,61 +344,59 @@ const WasteIdeaGenerator = () => {
               </TabsContent>
 
               {/* Scanner Tab */}
-              <TabsContent value="scanner" className="space-y-8">
+              <TabsContent value="scanner" className="space-y-6">
                 <video
                   ref={videoRef}
                   autoPlay
                   playsInline
                   muted
-                  className="w-full max-h-96 rounded-3xl border-4 border-green-300 bg-black shadow-2xl object-cover"
+                  className="w-full max-h-80 sm:max-h-96 rounded-3xl border-4 border-green-300 bg-black shadow-2xl object-cover"
                 />
                 <canvas ref={canvasRef} className="hidden" />
-                <div className="flex gap-6 justify-center">
-                  <Button size="lg" onClick={startCamera} className="gap-4 text-lg font-semibold">
-                    <Camera className="w-7 h-7" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Button size="lg" onClick={startCamera} className="w-full gap-3 text-base sm:text-lg font-semibold py-6">
+                    <Camera className="w-6 h-6" />
                     Open Camera
                   </Button>
                   <Button
                     size="lg"
                     onClick={capturePhoto}
                     disabled={isGenerating}
-                    className="gap-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-xl shadow-xl"
+                    className="w-full gap-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold text-base sm:text-lg shadow-xl py-6"
                   >
-                    <ScanLine className="w-7 h-7" />
+                    <ScanLine className="w-6 h-6" />
                     Scan Waste
                   </Button>
                 </div>
               </TabsContent>
             </Tabs>
           </Card>
-          <div className="my-16 px-4">
-            <div className="max-w-4xl mx-auto text-center">
+
+          {/* Sell to Kabadiwala CTA - Mobile Optimized */}
+          <div className="my-12 px-4">
+            <div className="max-w-3xl mx-auto text-center">
               <p className="text-lg sm:text-xl md:text-2xl text-gray-700 leading-relaxed mb-6">
                 Don&apos;t want to turn your waste into recycled products yourself?
               </p>
-
-              <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-green-700 mb-10">
+              <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-green-700 mb-8">
                 Just want to sell it quickly?
               </p>
-
-              <RouterLink to="/home" className="inline-block">
-                <button
-                  className="
-          flex items-center justify-center gap-3
-          bg-gradient-to-r from-orange-500 to-red-600
-          hover:from-orange-600 hover:to-red-700
-          text-white font-semibold
-          text-base sm:text-lg md:text-xl
-          py-4 sm:py-5
-          px-6 sm:px-10
-          rounded-full
-          shadow-lg hover:shadow-xl
-          transition-all duration-300
-          focus:outline-none focus:ring-2 focus:ring-orange-300
-        "
-                >
-                  <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
-                  <span>Sell to Kabadiwala – Get Instant Cash</span>
+              <RouterLink to="/pickup" className="inline-block w-full sm:w-auto">
+                <button className="
+                  w-full sm:w-auto
+                  flex items-center justify-center gap-3
+                  bg-gradient-to-r from-orange-500 to-red-600
+                  hover:from-orange-600 hover:to-red-700
+                  text-white font-semibold
+                  text-base sm:text-lg md:text-xl
+                  py-5 sm:py-6
+                  px-8 sm:px-12
+                  rounded-full
+                  shadow-2xl hover:shadow-3xl
+                  transition-all duration-300
+                ">
+                  <Truck className="w-6 h-6 sm:w-8 sm:h-8" />
+                  <span>Sell to Kabadiwala – Get Instant Cash!</span>
                 </button>
               </RouterLink>
             </div>
@@ -419,85 +405,86 @@ const WasteIdeaGenerator = () => {
 
         {/* Loading */}
         {isGenerating && (
-          <motion.div className="text-center my-20">
-            <Loader2 className="w-20 h-20 text-green-600 animate-spin mx-auto mb-8" />
-            <p className="text-3xl font-bold text-gray-800">AI is thinking...</p>
-            <p className="text-xl text-gray-600 mt-4">Detecting waste & generating creative ideas</p>
+          <motion.div className="text-center my-16 px-4">
+            <Loader2 className="w-16 h-16 sm:w-20 sm:h-20 text-green-600 animate-spin mx-auto mb-6" />
+            <p className="text-2xl sm:text-3xl font-bold text-gray-800">AI is thinking...</p>
+            <p className="text-base sm:text-lg text-gray-600 mt-4">Detecting waste & generating creative ideas</p>
           </motion.div>
         )}
 
-        {/* Results */}
+        {/* Results Grid - Mobile Responsive */}
         {ideas.length > 0 && (
           <motion.div
             ref={resultsRef}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-20"
+            className="mt-12 px-4"
           >
-            <div className="text-center mb-12">
-              <h2 className="text-5xl font-bold text-gray-900 mb-4">
+            <div className="text-center mb-10 notranslate" >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
                 Creative Ideas for Your <span className="text-green-600">{detectedType}</span>
               </h2>
-              <p className="text-xl text-gray-600">Click any idea to see full details</p>
+              <p className="text-base sm:text-lg text-gray-600">Tap any idea to see full details</p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {ideas.map((idea, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.2 }}
-                  whileHover={{ y: -15, scale: 1.03 }}
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   className="cursor-pointer relative group"
                   onClick={() => setSelectedIdea(idea)}
                 >
                   <Card className="h-full bg-white shadow-2xl hover:shadow-3xl rounded-3xl overflow-hidden border-2 border-green-100 transition-all duration-300">
                     {idea.img && (
-                      <div className="relative h-72 overflow-hidden">
+                      <div className="relative h-64 sm:h-72 overflow-hidden">
                         <img
                           src={idea.img}
                           alt={idea.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                        <div className="absolute bottom-4 left-4 text-white">
-                          <h3 className="text-2xl font-bold drop-shadow-lg">{idea.title}</h3>
+                        <div className="absolute bottom-3 left-3 text-white">
+                          <h3 className="text-xl sm:text-2xl font-bold drop-shadow-lg">{idea.title}</h3>
                           {idea.price && (
-                            <p className="text-xl font-semibold drop-shadow">💰 {idea.price}</p>
+                            <p className="text-lg sm:text-xl font-semibold drop-shadow">💰 {idea.price}</p>
                           )}
                         </div>
                       </div>
                     )}
 
-                    <div className="p-8">
-                      <ol className="space-y-4 text-gray-700">
+                    <div className="p-6 sm:p-8">
+                      <ol className="space-y-3 text-gray-700 text-sm sm:text-base">
                         {idea.steps.slice(0, 3).map((step, i) => (
-                          <li key={i} className="flex items-start gap-4">
-                            <span className="flex-shrink-0 w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                          <li key={i} className="flex items-start gap-3">
+                            <span className="flex-shrink-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-sm">
                               {i + 1}
                             </span>
-                            <span className="text-lg">{step}</span>
+                            <span>{step}</span>
                           </li>
                         ))}
                         {idea.steps.length > 3 && (
-                          <li className="text-green-600 font-bold ml-14">...and more steps</li>
+                          <li className="text-green-600 font-bold text-sm sm:text-base">...and more steps</li>
                         )}
                       </ol>
                     </div>
 
-                    {/* Quick Favorite Button */}
+                    {/* Favorite Button */}
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full shadow-lg"
+                      className="absolute top-3 right-3 bg-white/90 backdrop-blur rounded-full shadow-lg"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleFavorite(idea);
                       }}
                     >
                       <Heart
-                        className={`w-7 h-7 transition-all ${isFavorite(idea) ? "fill-pink-600 text-pink-600 animate-pulse" : "text-gray-600"
+                        className={`w-6 h-6 transition-all ${isFavorite(idea) ? "fill-pink-600 text-pink-600 animate-pulse" : "text-gray-600"
                           }`}
                       />
                     </Button>
@@ -508,97 +495,100 @@ const WasteIdeaGenerator = () => {
           </motion.div>
         )}
 
-        {/* Full Detail Modal */}
+        {/* Full Detail Modal - Mobile Optimized */}
         <AnimatePresence>
           {selectedIdea && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+              className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 overflow-y-auto"
               onClick={() => setSelectedIdea(null)}
             >
               <motion.div
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-white rounded-3xl shadow-3xl max-w-5xl w-full max-h-[95vh] overflow-y-auto"
+                className="bg-white rounded-3xl shadow-3xl w-full max-w-4xl max-h-[95vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="sticky top-0 bg-white border-b border-green-100 p-6 flex items-center justify-between">
-                  <h2 className="text-4xl font-bold text-gray-900">{selectedIdea.title}</h2>
-                  <Button size="icon" variant="ghost" onClick={() => setSelectedIdea(null)} className="rounded-full">
-                    <X className="w-8 h-8" />
+                <div className="sticky top-0 bg-white border-b border-green-100 p-4 sm:p-6 flex items-center justify-between">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 pr-8">
+                    {selectedIdea.title}
+                  </h2>
+                  <Button size="icon" variant="ghost" onClick={() => setSelectedIdea(null)} className="rounded-full flex-shrink-0">
+                    <X className="w-6 h-6 sm:w-8 sm:h-8" />
                   </Button>
                 </div>
 
-                <div className="p-10">
+                <div className="p-6 sm:p-8 md:p-10">
                   {selectedIdea.img && (
                     <img
                       src={selectedIdea.img}
                       alt={selectedIdea.title}
-                      className="w-full rounded-3xl shadow-2xl mb-10 max-h-96 object-contain mx-auto"
+                      className="w-full rounded-3xl shadow-2xl mb-8 max-h-72 sm:max-h-96 object-contain mx-auto"
                     />
                   )}
 
                   {selectedIdea.price && (
-                    <div className="inline-flex items-center gap-4 bg-green-100 text-green-800 px-8 py-4 rounded-full text-3xl font-bold mb-10 shadow-lg">
+                    <div className="inline-flex items-center gap-3 bg-green-100 text-green-800 px-6 py-3 rounded-full text-2xl sm:text-3xl font-bold mb-8 shadow-lg">
                       💰 {selectedIdea.price}
                     </div>
                   )}
 
-                  {/* Detailed Instructions */}
-                  <div className="mb-12 bg-green-50 rounded-3xl p-8 border-2 border-green-200">
-                    <h3 className="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-4">
-                      <Lightbulb className="w-10 h-10 text-yellow-500" />
+                  {/* Instructions */}
+                  <div className="mb-10 bg-green-50 rounded-3xl p-6 sm:p-8 border-2 border-green-200">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 flex items-center gap-3">
+                      <Lightbulb className="w-8 h-8 sm:w-10 sm:h-10 text-yellow-500" />
                       How to Make It
                     </h3>
-                    <div className="text-lg text-gray-800 leading-relaxed space-y-4">
+                    <div className="text-base sm:text-lg text-gray-800 leading-relaxed space-y-3">
                       {selectedIdea.details.split('\n\n').map((para, i) => (
                         <p key={i}>{para}</p>
                       ))}
                     </div>
                   </div>
 
-                  <h3 className="text-3xl font-bold text-gray-900 mb-8">Step-by-Step Guide</h3>
-                  <ol className="space-y-8">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Step-by-Step Guide</h3>
+                  <ol className="space-y-6">
                     {selectedIdea.steps.map((step, i) => (
-                      <li key={i} className="flex items-start gap-8">
-                        <span className="flex-shrink-0 w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-lg">
+                      <li key={i} className="flex items-start gap-5">
+                        <span className="flex-shrink-0 w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
                           {i + 1}
                         </span>
-                        <p className="text-xl text-gray-800 pt-2 flex-1">{step}</p>
+                        <p className="text-base sm:text-lg text-gray-800 pt-2 flex-1">{step}</p>
                       </li>
                     ))}
                   </ol>
 
-                  <div className="flex flex-col sm:flex-row gap-6 mt-12">
+                  {/* Action Buttons - Mobile Stacked */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
                     <Button
                       size="lg"
                       variant={isFavorite(selectedIdea) ? "default" : "outline"}
-                      className={`flex-1 gap-4 text-xl font-bold h-16 transition-all ${isFavorite(selectedIdea)
+                      className={`w-full gap-3 text-base sm:text-lg font-bold h-14 ${isFavorite(selectedIdea)
                         ? "bg-pink-600 hover:bg-pink-700 text-white shadow-xl shadow-pink-400/50 animate-pulse"
                         : "border-pink-400 text-pink-700 hover:bg-pink-50"
                         }`}
                       onClick={() => toggleFavorite(selectedIdea)}
                     >
-                      <Heart className={`w-8 h-8 ${isFavorite(selectedIdea) ? "fill-current" : ""}`} />
-                      {isFavorite(selectedIdea) ? "Saved to Favorites ❤️" : "Save to Favorites"}
+                      <Heart className={`w-6 h-6 ${isFavorite(selectedIdea) ? "fill-current" : ""}`} />
+                      {isFavorite(selectedIdea) ? "Saved ❤️" : "Save to Favorites"}
                     </Button>
 
                     <Button
                       size="lg"
-                      className="flex-1 gap-4 bg-green-600 hover:bg-green-700 text-white font-bold text-xl h-16 shadow-xl"
+                      className="w-full gap-3 bg-green-600 hover:bg-green-700 text-white font-bold text-base sm:text-lg h-14 shadow-xl"
                       onClick={() => speakIdea(selectedIdea)}
                     >
                       {isSpeaking ? (
                         <>
-                          <VolumeX className="w-8 h-8" />
-                          Stop Listening
+                          <VolumeX className="w-6 h-6" />
+                          Stop
                         </>
                       ) : (
                         <>
-                          <Volume2 className="w-8 h-8" />
+                          <Volume2 className="w-6 h-6" />
                           Listen
                         </>
                       )}
@@ -608,7 +598,7 @@ const WasteIdeaGenerator = () => {
                       <Button
                         size="lg"
                         variant="outline"
-                        className="flex-1 border-green-500 text-green-700 hover:bg-green-50 font-bold text-xl h-16"
+                        className="w-full border-green-500 text-green-700 hover:bg-green-50 font-bold text-base sm:text-lg h-14"
                         onClick={() => window.open(selectedIdea.video, "_blank")}
                       >
                         ▶️ Watch Tutorial

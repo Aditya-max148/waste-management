@@ -141,3 +141,64 @@ All colors MUST be HSL.
     box-shadow: 6px 6px 0 hsl(var(--border));
   }
 }
+
+/* Google Translate Styling */
+.google-translate-wrapper select {
+  background: transparent;
+  border: 1px solid #86efac;
+  border-radius: 0.5rem;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  color: #065f46;
+  cursor: pointer;
+}
+
+.google-translate-wrapper select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #22c55e;
+}
+
+.google-translate-visible {
+  display: flex;
+  align-items: center;
+}
+
+.google-translate-visible select {
+  background-color: transparent;
+  border: 1px solid #86efac;
+  border-radius: 0.5rem;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  color: #065f46;
+  cursor: pointer;
+}
+
+.google-translate-visible select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #22c55e;
+}
+
+/* Remove top Google translate bar */
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+/* Prevent page jump */
+body {
+  top: 0px !important;
+}
+
+/* Hide Google branding */
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
+/* Prevent iframe space */
+iframe.goog-te-banner-frame {
+  display: none !important;
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}

@@ -1529,7 +1529,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Clean can", "Paint exterior", "Attach hanging loop", "Add water", "Insert flowers"],
       details: `Clean and dry a medium-sized tin can. Paint the outside in matte or metallic paint for a modern look. Attach a sturdy wire loop to the top for hanging. Fill halfway with water and place fresh or dried flowers inside. Hang on a wall, fence, or balcony railing for instant rustic-chic decor.`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Wall+Vase",
+      img: "https://tse2.mm.bing.net/th/id/OIP.NWv8al35eMitJkwHLDRr6AHaF4?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Wall+Vase+DIY",
     },
     {
@@ -1537,7 +1537,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Clean can", "Fill with water and freeze", "Punch design holes", "Thaw and dry", "Paint and add candle"],
       details: `Fill a clean tin can with water and freeze overnight (this prevents denting). Use a hammer and nail to punch holes in a pattern while the can is solid. Let it thaw, dry completely, then paint the exterior. Place a tea light or pillar candle inside—the punched holes create beautiful light patterns on walls.`,
       price: "₹70–₹160",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Candle+Holder",
+      img: "https://media.susieharrisblog.com/wp-content/uploads/2025/05/Tin-Can-Candle-Holders.jpg",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Candle+Holders+DIY",
     },
     {
@@ -1545,7 +1545,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Clean can", "Paint with chalkboard paint", "Let dry 24 hours", "Write labels", "Fill with supplies"],
       details: `Clean a tin can and apply 2-3 coats of chalkboard paint, letting each coat dry completely. After 24 hours, season the chalkboard by rubbing chalk all over and wiping off. Write "Pens," "Pencils," or draw designs with chalk. This reusable label system lets you change the purpose anytime—perfect for desks, craft rooms, or kitchen utensil storage.`,
       price: "₹60–₹140",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Chalkboard+Holder",
+      img: "https://i.pinimg.com/736x/c0/0a/ad/c00aad64cf612e8623cc32b2c8288d75.jpg",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Chalkboard+DIY",
     },
     {
@@ -1553,7 +1553,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Collect 2 large cans", "Punch side holes", "Thread rope through", "Knot securely", "Test balance"],
       details: `Use two large, sturdy coffee cans. Punch two holes on opposite sides near the bottom. Thread a long rope (about 6 feet) through the holes and knot securely inside. Kids stand on the cans, hold the rope handles, and walk. Sand any sharp edges and test weight capacity. This classic toy develops balance and coordination while reusing cans.`,
       price: "₹40–₹100",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Stilts",
+      img: "https://welcometonanas.com/wp-content/uploads/2021/07/Welcome-to-Nanas-DIY-Recycled-Tin-Can-Stilts-Easy-Kids-Toy-Project-10-720x1080.jpg",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Stilts+DIY",
     },
     {
@@ -1561,7 +1561,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Clean 3-5 cans", "Paint and seal", "Attach to rotating base", "Add handles", "Fill with utensils"],
       details: `Clean 3-5 tin cans of equal height. Paint them with heat-resistant paint and seal with clear coat. Attach them to a rotating lazy Susan base (or a wooden circle with a central bolt). Add a handle to the center for easy carrying. Fill with cooking utensils, napkins, and condiments for a portable outdoor dining caddy.`,
       price: "₹150–₹350",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Utensil+Caddy",
+      img: "https://tse2.mm.bing.net/th/id/OIP.IOsv4GH3gxraXrZ5BD66YQHaLh?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Utensil+Caddy+DIY",
     },
     {
@@ -1569,7 +1569,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Clean small cans", "Punch snowflake patterns", "Spray paint gold/silver", "Add ribbon loop", "Hang on tree"],
       details: `Use small tuna or tomato paste cans. Clean and remove labels. Fill with water, freeze, then punch snowflake or star patterns with a nail. Thaw, dry, and spray paint metallic gold or silver. Attach a decorative ribbon loop to the top for hanging. These lightweight ornaments catch light beautifully and can be stored flat after the holidays.`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Christmas+Ornaments",
+      img: "https://tse1.mm.bing.net/th/id/OIP.ZD3mwJUCctbtVpah8698xgHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Christmas+Ornaments+DIY",
     },
   ],
@@ -1579,7 +1579,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Collect 2-3 old D-cell batteries", "Test voltage with multimeter", "Insert in flashlight housing", "Salvage LED from broken toy", "Wire and test"],
       details: `Gather old D-cell batteries from flashlights or toys—test each with a multimeter; if they read above 1.2V, they still work. Place them in any standard flashlight housing. If the bulb is dead, salvage a high-brightness LED from a broken toy or gadget. Wire the LED to the battery terminals (long leg to positive). This emergency light costs nothing and keeps partially used batteries out of the trash.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Old+Battery+Emergency+Flashlight",
+      img: "https://i.ytimg.com/vi/a5tRgjAFKXE/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Old+Battery+Emergency+Flashlight+DIY",
     },
     {
@@ -1587,7 +1587,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Salvage solar panel", "Wire to battery holder", "Add diode to prevent discharge", "Mount in enclosure", "Test charging"],
       details: `Take a solar panel from a broken garden light or calculator. Wire it to a battery holder for AA or AAA rechargeable batteries. Add a diode (salvaged from old electronics) to prevent nighttime discharge. Mount the assembly in a plastic food container with holes for the solar panel. Place it in direct sunlight—this charges batteries for free and gives solar panels a second life.`,
       price: "₹80–₹180",
-      img: "https://via.placeholder.com/600x400?text=Battery+Solar+Charger",
+      img: "https://m.media-amazon.com/images/I/913ByATVdLL._AC_.jpg",
       video: "https://www.youtube.com/results?search_query=Rechargeable+Battery+Solar+Charger+DIY",
     },
     {
@@ -1595,7 +1595,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Salvage DC motor", "Test with old AA batteries", "Attach fan blade", "Mount in plastic bottle", "Wire and switch"],
       details: `Find a small DC motor from a broken toy or gadget. Test it with two old AA batteries (they should spin). Cut a plastic bottle cap into fan blades and attach to the motor shaft. Mount the motor inside a cut plastic bottle for safety. Wire the batteries to the motor through a small on/off switch. This portable fan is perfect for desks or travel, using batteries that would otherwise be discarded.`,
       price: "₹40–₹100",
-      img: "https://via.placeholder.com/600x400?text=Old+Battery+Mini+Fan",
+      img: "https://tse2.mm.bing.net/th/id/OIP.5tlPfysTXxl3Pk-lJ7Az7wHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Old+Battery+Powered+Mini+Fan+DIY",
     },
     {
@@ -1603,7 +1603,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Collect dead batteries", "Build simple circuit", "Add LED indicator", "Test each battery", "Sort by residual voltage"],
       details: `Even "dead" batteries often have 0.5-1.0V left. Build a simple tester using an LED, resistor, and battery holder. Salvage these from broken electronics. When you insert a battery, the LED brightness indicates remaining voltage. Sort batteries—bright ones can power clocks or remotes; dim ones go to recycling. This tool prevents wasting usable energy and teaches electronics basics.`,
       price: "₹30–₹80",
-      img: "https://via.placeholder.com/600x400?text=Dead+Battery+Voltage+Checker",
+      img: "https://i.ytimg.com/vi/nQBXIBupwkA/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Battery+Voltage+Tester+DIY",
     },
     {
@@ -1611,7 +1611,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Salvage buzzer module", "Wire to 3V coin battery", "Set timer circuit", "Mount in waterproof case", "Place in plant pot"],
       details: `Take a small buzzer or vibration motor from a broken phone or toy. Wire it to an old 3V coin battery (from watches or calculators). Use a simple timer circuit (or salvage one from a timer toy) to trigger the buzzer every 3 days. Mount it in a small waterproof case and bury it in your plant pot. It gently reminds you to water, using batteries that are too weak for devices but perfect for this low-power task.`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Battery+Plant+Watering+Reminder",
+      img: "https://thegadgetflow.com/wp-content/uploads/2018/10/PlantRay-Smart-Plant-Watering-Reminder-004-scaled.jpg",
       video: "https://www.youtube.com/results?search_query=Plant+Watering+Reminder+DIY",
     },
     {
@@ -1619,7 +1619,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Extract 18650 cells from laptop battery", "Test each cell", "Solder to power bank circuit", "Mount in case", "Add USB ports"],
       details: `Carefully open an old laptop battery pack to extract 18650 lithium cells. Test each cell with a multimeter—discard any below 3.0V. Solder 2-3 good cells to a power bank circuit board (available online or salvaged from broken power banks). Mount in a small plastic box with USB-A and USB-C ports. This gives laptop batteries a new life and provides free portable charging.`,
       price: "₹150–₹400",
-      img: "https://via.placeholder.com/600x400?text=Rechargeable+Battery+Power+Bank",
+      img: "https://i.ytimg.com/vi/6Ohyw1Ez85k/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=18650+Power+Bank+DIY",
     },
     {
@@ -1627,7 +1627,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Salvage LED strip", "Wire to 4 AA batteries", "Add magnetic switch", "Mount in closet", "Test door activation"],
       details: `Take an LED strip from broken fairy lights or a car interior. Wire it to 4 old AA batteries in series. Add a magnetic reed switch (from old alarm sensors) that activates when the closet door opens. Mount the strip on the closet ceiling and the switch on the door frame. The light turns on automatically, using batteries that can't power high-drain devices but work perfectly for low-power LEDs.`,
       price: "₹60–₹150",
-      img: "https://via.placeholder.com/600x400?text=Battery+Closet+Light",
+      img: "https://tse3.mm.bing.net/th/id/OIP.JwaBuRhNwIEV74GsOScxigHaFk?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Battery+Powered+Closet+Light+DIY",
     },
     {
@@ -1635,7 +1635,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Collect 2 dead AA batteries", "Wire to timer module", "Attach to grinder", "Set 30-second interval", "Test grinding"],
       details: `Even dead AA batteries (0.8-1.0V) can run a low-power timer module. Salvage a timer from a broken microwave or oven. Wire the batteries to power the timer's display. Attach the timer's output to your manual coffee grinder's button. Set it for 30 seconds—press start and it automatically stops. This gives dead batteries months of life and perfect coffee grounds every time.`,
       price: "₹40–₹90",
-      img: "https://via.placeholder.com/600x400?text=Dead+Battery+Coffee+Grinder+Timer",
+      img: "https://core-electronics.com.au/media/faq/projects/assets/5064/images/1515624314_coffee-grinder-project-cover-photo.png",
       video: "https://www.youtube.com/results?search_query=Battery+Powered+Timer+DIY",
     },
     {
@@ -1643,7 +1643,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Salvage white LED", "Wire to 2 AA batteries", "Mount in reflector housing", "Attach to handlebars", "Test beam"],
       details: `Take a bright white LED from a broken flashlight. Wire it to 2 old AA batteries and a simple on/off switch. Mount the LED in a bike reflector housing (or a small tin can reflector). Attach the assembly to your bike handlebars with zip ties. This safety light costs nothing and keeps partially used batteries in service for months of evening rides.`,
       price: "₹30–₹70",
-      img: "https://via.placeholder.com/600x400?text=Old+Battery+Bike+Light",
+      img: "https://content.instructables.com/F5N/FCCQ/LIUNVSYT/F5NFCCQLIUNVSYT.jpg?auto=webp&frame=1&width=2100",
       video: "https://www.youtube.com/results?search_query=Battery+Powered+Bike+Light+DIY",
     },
     {
@@ -1651,7 +1651,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
       steps: ["Extract cells from power tool battery", "Wire to amp board", "Connect salvaged speaker", "Mount in enclosure", "Test audio"],
       details: `Open a dead cordless drill battery pack—often only 1-2 cells fail while others are good. Extract 3-4 working 18650 cells. Wire them to a Bluetooth amplifier board (salvaged from broken speakers). Connect a small speaker driver from old headphones or a car stereo. Mount in a wooden or plastic box. This gives power tool batteries new life and creates a portable, upcycled speaker system.`,
       price: "₹200–₹500",
-      img: "https://via.placeholder.com/600x400?text=Rechargeable+Battery+Bluetooth+Speaker",
+      img: "https://i.ytimg.com/vi/9Q859ra_gKU/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=18650+Bluetooth+Speaker+DIY",
     },
   ],
@@ -1663,7 +1663,7 @@ Apply grout between the tiles to fill gaps. Let dry and hang the mirror on the w
 
 This tote bag is waterproof, lightweight, and perfect for shopping or carrying books. It turns single-use plastic bags into a reusable, eco-friendly accessory.`,
       price: "₹50–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Tote+Bag",
+      img: "https://m.media-amazon.com/images/I/71LAwoSQKEL._AC_.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Tote+Bag+DIY",
     },
     {
@@ -1673,7 +1673,7 @@ This tote bag is waterproof, lightweight, and perfect for shopping or carrying b
 
 This rug is durable, waterproof, and perfect for entryways, bathrooms, or patios. It repurposes plastic bags into a functional and stylish floor covering.`,
       price: "₹100–₹300",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Rug",
+      img: "https://diyjoy.com/wp-content/uploads/2022/07/easy-diy-rug-using-plastic-bags-tutorial.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Rug+DIY",
     },
     {
@@ -1683,7 +1683,7 @@ This rug is durable, waterproof, and perfect for entryways, bathrooms, or patios
 
 Use these pom-poms to decorate garlands, wreaths, or gifts. They add a colorful, eco-friendly touch to any project.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Pom+Poms",
+      img: "https://i.ytimg.com/vi/S570ZaHuloA/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Pom+Poms+DIY",
     },
     {
@@ -1693,7 +1693,7 @@ Use these pom-poms to decorate garlands, wreaths, or gifts. They add a colorful,
 
 Add handles made from braided strips. This basket is perfect for storing small items like toys, craft supplies, or toiletries.`,
       price: "₹80–₹200",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Basket",
+      img: "https://i.ytimg.com/vi/BEchvxS7KN8/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Basket+DIY",
     },
     {
@@ -1703,7 +1703,7 @@ Add handles made from braided strips. This basket is perfect for storing small i
 
 Decorate with markers or paint. This kite is lightweight and perfect for flying on windy days.`,
       price: "₹0–₹60",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Kite",
+      img: "https://tse2.mm.bing.net/th/id/OIP.j3Q9rZ4Bkouc39YurWYqTQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Kite+DIY",
     },
     {
@@ -1713,7 +1713,7 @@ Decorate with markers or paint. This kite is lightweight and perfect for flying 
 
 This raincoat is waterproof and perfect for emergencies or outdoor activities. It turns plastic bags into a functional, weather-resistant garment.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Raincoat",
+      img: "https://content.instructables.com/F3K/VG83/FWYHTC2A/F3KVG83FWYHTC2A.jpg?auto=webp&fit=bounds&frame=1auto=webp&frame=1&height=300",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Raincoat+DIY",
     },
     {
@@ -1723,7 +1723,7 @@ This raincoat is waterproof and perfect for emergencies or outdoor activities. I
 
 Sew or glue the edges closed and decorate with buttons, fabric, or paint. This project turns plastic bags into a fun, lightweight toy.`,
       price: "₹50–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Stuffed+Toy",
+      img: "https://i.ytimg.com/vi/4LvawvKWDGQ/hqdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Stuffed+Toy+DIY",
     },
     {
@@ -1733,7 +1733,7 @@ Sew or glue the edges closed and decorate with buttons, fabric, or paint. This p
 
 Hang the finished artwork on the wall for a colorful, eco-friendly decoration. This project turns plastic bags into a unique statement piece.`,
       price: "₹80–₹200",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Wall+Art",
+      img: "https://i.ytimg.com/vi/xw1OYp1uCKM/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Wall+Art+DIY",
     },
     {
@@ -1743,7 +1743,7 @@ Hang the finished artwork on the wall for a colorful, eco-friendly decoration. T
 
 Seal the edges with glue or stitching. These coasters are waterproof and perfect for protecting tables from hot or cold drinks.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Coasters",
+      img: "https://tse1.mm.bing.net/th/id/OIP.JP9C-OAFlbKCvUAXaQQgKAHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Coasters+DIY",
     },
     {
@@ -1753,7 +1753,7 @@ Seal the edges with glue or stitching. These coasters are waterproof and perfect
 
 This jump rope is lightweight and perfect for outdoor play. It turns plastic bags into a fun, active toy.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Jump+Rope",
+      img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZAsy0BPwIaN-IHD8H7ogq-p9Dv7MsiMMZe-tKBhUFgEonZ5LSt03jBeces4l0cIilFKARt-rcOit5epIsAWQLQZlhAXKytVmjmzvOgJzAs7kIGhB4qasZGkama5KsGFl5HTs-ILWbl-A/s1600/IMG_8976.JPG",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Jump+Rope+DIY",
     },
     {
@@ -1763,7 +1763,7 @@ This jump rope is lightweight and perfect for outdoor play. It turns plastic bag
 
 This pot is lightweight and perfect for indoor or outdoor use. It turns plastic bags into a functional planter.`,
       price: "₹60–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Flower+Pot",
+      img: "https://i.ytimg.com/vi/g7abrjfiahI/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Flower+Pot+DIY",
     },
     {
@@ -1773,7 +1773,7 @@ This pot is lightweight and perfect for indoor or outdoor use. It turns plastic 
 
 This bag is waterproof and perfect for carrying towels, sunscreen, and other beach essentials. It turns plastic bags into a reusable, eco-friendly accessory.`,
       price: "₹100–₹250",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Beach+Bag",
+      img: "https://tse4.mm.bing.net/th/id/OIP.ObSfvfCqjgFFuhEL5VxqEAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Beach+Bag+DIY",
     },
     {
@@ -1783,7 +1783,7 @@ This bag is waterproof and perfect for carrying towels, sunscreen, and other bea
 
 Hang the wreath on your door or wall for a colorful, eco-friendly decoration. This project turns plastic bags into a festive statement piece.`,
       price: "₹50–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Wreath",
+      img: "https://tse4.mm.bing.net/th/id/OIP.vYHM21aZRckkMjWehhwd0gHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Wreath+DIY",
     },
     {
@@ -1793,7 +1793,7 @@ Hang the wreath on your door or wall for a colorful, eco-friendly decoration. Th
 
 These shoe covers are lightweight and perfect for outdoor activities or emergencies. They turn plastic bags into a functional, weather-resistant accessory.`,
       price: "₹0–₹40",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Shoe+Covers",
+      img: "https://tse3.mm.bing.net/th/id/OIP.0OfjDRYm1sVGlR-ofJFGvAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Shoe+Covers+DIY",
     },
     {
@@ -1803,7 +1803,7 @@ These shoe covers are lightweight and perfect for outdoor activities or emergenc
 
 This curtain adds privacy and a colorful, textured touch to any space. It turns plastic bags into a functional and decorative home accessory.`,
       price: "₹80–₹200",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Curtain",
+      img: "https://i.ytimg.com/vi/nlR2jvz6qt0/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Curtain+DIY",
     },
     {
@@ -1813,7 +1813,7 @@ This curtain adds privacy and a colorful, textured touch to any space. It turns 
 
 This pillow is perfect for outdoor use or as a floor cushion. It turns plastic bags into a functional and comfortable accessory.`,
       price: "₹50–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Pillow",
+      img: "https://tse1.mm.bing.net/th/id/OIP.OHhijA6jhKIyb77gfvhuOwHaLG?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Pillow+DIY",
     },
     {
@@ -1823,7 +1823,7 @@ This pillow is perfect for outdoor use or as a floor cushion. It turns plastic b
 
 Hang the lantern outdoors or indoors for a colorful, glowing decoration. This project turns plastic bags into a festive lighting piece.`,
       price: "₹60–₹150",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Lantern",
+      img: "https://media.gettyimages.com/id/977017642/photo/plastic-bag-lantern-display-at-durham-lumiere-festival-2013.jpg?s=612x612&w=gi&k=20&c=pzpP7ZwgsLutf2S91VqYoYyI077MKUoD7qAeSdsEwqc=",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Lantern+DIY",
     },
     {
@@ -1833,7 +1833,7 @@ Hang the lantern outdoors or indoors for a colorful, glowing decoration. This pr
 
 This book cover is waterproof and perfect for protecting textbooks or notebooks. It turns plastic bags into a functional and customizable accessory.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Book+Cover",
+      img: "https://i.pinimg.com/736x/02/51/4a/02514a63f761dad8b70a24455590e18d.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Book+Cover+DIY",
     },
     {
@@ -1843,7 +1843,7 @@ This book cover is waterproof and perfect for protecting textbooks or notebooks.
 
 This trellis is lightweight, durable, and perfect for supporting plants as they grow. It turns plastic bags into a functional garden accessory.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bag+Garden+Trellis",
+      img: "https://i.ytimg.com/vi/qR8B5XCp3PY/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bag+Garden+Trellis+DIY",
     },
   ],
@@ -1855,7 +1855,7 @@ This trellis is lightweight, durable, and perfect for supporting plants as they 
 
 This planter is perfect for windowsills, balconies, or gardens. It turns a single-use bottle into a functional, eco-friendly home for plants.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Planter",
+      img: "https://tse4.mm.bing.net/th/id/OIP.Jvq8mvvNnQXMBvIyevMapwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Planter+DIY",
     },
     {
@@ -1865,7 +1865,7 @@ This planter is perfect for windowsills, balconies, or gardens. It turns a singl
 
 Fill the bottle with birdseed and hang it from a tree branch or balcony. Birds will flock to this simple feeder, and you’ll keep plastic bottles out of landfills.`,
       price: "₹0–₹60",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Bird+Feeder",
+      img: "https://www.familyhandyman.com/wp-content/uploads/2018/02/plastic-bottle-bird-feeder-collage.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Bird+Feeder+DIY",
     },
     {
@@ -1875,7 +1875,7 @@ Fill the bottle with birdseed and hang it from a tree branch or balcony. Birds w
 
 Fill the top half with soil and plant your seeds. Fill the bottom half with water. The wick will slowly draw water into the soil, keeping your plants hydrated.`,
       price: "₹0–₹100",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Self+Watering+Planter",
+      img: "https://content.instructables.com/F8W/IWMH/K970G4G4/F8WIWMHK970G4G4.jpg?auto=webp&fit=bounds&frame=1&height=1024&width=1024auto=webp&frame=1&height=300",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Self+Watering+Planter+DIY",
     },
     {
@@ -1885,7 +1885,7 @@ Fill the top half with soil and plant your seeds. Fill the bottom half with wate
 
 Fill each planter with soil and plant herbs, flowers, or small vegetables. This vertical garden saves space and turns bottles into a lush, green display.`,
       price: "₹50–₹200",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Vertical+Garden",
+      img: "https://i.ytimg.com/vi/DgHvEUfCAEU/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Vertical+Garden+DIY",
     },
     {
@@ -1895,7 +1895,7 @@ Fill each planter with soil and plant herbs, flowers, or small vegetables. This 
 
 Fill the bottle with pens, pencils, or makeup brushes. This pencil holder turns a single-use bottle into a stylish desk organizer.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Pencil+Holder",
+      img: "https://hative.com/wp-content/uploads/2018/05/6-diy-plastic-bottle-pencil-holder-thumb.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Pencil+Holder+DIY",
     },
     {
@@ -1905,7 +1905,7 @@ Fill the bottle with pens, pencils, or makeup brushes. This pencil holder turns 
 
 Hang the lantern outdoors or indoors for a colorful, glowing decoration. This project turns a plastic bottle into a festive lighting piece.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Lantern",
+      img: "https://i.ytimg.com/vi/vQXmKBhbckI/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Lantern+DIY",
     },
     {
@@ -1915,7 +1915,7 @@ Hang the lantern outdoors or indoors for a colorful, glowing decoration. This pr
 
 This piggy bank turns a plastic bottle into a fun, transparent savings jar.`,
       price: "₹0–₹60",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Piggy+Bank",
+      img: "https://i.ytimg.com/vi/nFe4oQ3h7FE/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Piggy+Bank+DIY",
     },
     {
@@ -1925,7 +1925,7 @@ This piggy bank turns a plastic bottle into a fun, transparent savings jar.`,
 
 Turn on the water and use the bottle as a sprinkler for your lawn or garden. This simple project turns a plastic bottle into a functional watering tool.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Sprinkler",
+      img: "https://i.ytimg.com/vi/0Jm_tirnkCw/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Sprinkler+DIY",
     },
     {
@@ -1935,7 +1935,7 @@ Turn on the water and use the bottle as a sprinkler for your lawn or garden. Thi
 
 Place the top half of the bottle back on to create a mini greenhouse. This terrarium turns a plastic bottle into a self-contained ecosystem.`,
       price: "₹0–₹100",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Terrarium",
+      img: "https://i.ytimg.com/vi/0Jm_tirnkCw/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Terrarium+DIY",
     },
     {
@@ -1945,7 +1945,7 @@ Place the top half of the bottle back on to create a mini greenhouse. This terra
 
 Attach the center of the pinwheel to a stick or dowel. Hang it outdoors where the wind can catch the blades and make it spin.`,
       price: "₹0–₹60",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Wind+Spinner",
+      img: "https://tse4.mm.bing.net/th/id/OIP.Ob5EMPy2FEibAnvVIF1pugHaHH?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Wind+Spinner+DIY",
     },
     {
@@ -1955,7 +1955,7 @@ Attach the center of the pinwheel to a stick or dowel. Hang it outdoors where th
 
 Decorate the outside of the box with paint or fabric. This organizer turns plastic bottles into a functional storage solution.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Organizer",
+      img: "https://i.ytimg.com/vi/XJm0r_lMUXo/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Organizer+DIY",
     },
     {
@@ -1965,7 +1965,7 @@ Decorate the outside of the box with paint or fabric. This organizer turns plast
 
 Use the stand to hold necklaces, bracelets, or earrings. This jewelry stand turns a plastic bottle into a stylish organizer.`,
       price: "₹0–₹100",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Jewelry+Stand",
+      img: "https://img.thrfun.com/img/231/785/upcycled-jewelry-stand_9_tx10.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Jewelry+Stand+DIY",
     },
     {
@@ -1975,7 +1975,7 @@ Use the stand to hold necklaces, bracelets, or earrings. This jewelry stand turn
 
 The water will slowly drip into the soil, keeping your plants hydrated. This system turns a plastic bottle into an efficient irrigation tool.`,
       price: "₹0–₹50",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Drip+Irrigation",
+      img: "https://trucoshogarjardin.com/wp-content/uploads/2025/04/14-3-512x500.png",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Drip+Irrigation+DIY",
     },
     {
@@ -1985,7 +1985,7 @@ The water will slowly drip into the soil, keeping your plants hydrated. This sys
 
 Fill each planter with soil and plant herbs, flowers, or small vegetables. This hanging garden saves space and turns bottles into a lush, green display.`,
       price: "₹50–₹200",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Hanging+Garden",
+      img: "https://i.ytimg.com/vi/6DGBDRRmgRI/maxresdefault.jpg",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Hanging+Garden+DIY",
     },
     {
@@ -1995,7 +1995,7 @@ Fill each planter with soil and plant herbs, flowers, or small vegetables. This 
 
 Decorate the organizer with paint or fabric. This desk organizer turns plastic bottles into a functional and stylish storage solution.`,
       price: "₹0–₹100",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Desk+Organizer",
+      img: "https://th.bing.com/th/id/OIP.ShiQntg3oOSbEwaT3L2BOwHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Desk+Organizer+DIY",
     },
     {
@@ -2005,7 +2005,7 @@ Decorate the organizer with paint or fabric. This desk organizer turns plastic b
 
 This greenhouse protects young plants from cold weather and pests. It turns a plastic bottle into a functional gardening tool.`,
       price: "₹0–₹60",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Greenhouse",
+      img: "https://tse4.mm.bing.net/th/id/OIP.youaDVm2M8sULt4M1AA7ZgHaFj?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Greenhouse+DIY",
     },
     {
@@ -2015,7 +2015,7 @@ This greenhouse protects young plants from cold weather and pests. It turns a pl
 
 This soap dispenser turns a plastic bottle into a reusable, eco-friendly container for your bathroom or kitchen.`,
       price: "₹0–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Soap+Dispenser",
+      img: "https://tse1.mm.bing.net/th/id/OIP.hdoD-CVR6Vxp-TAD4AxXdgHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Soap+Dispenser+DIY",
     },
   ],
@@ -2025,7 +2025,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Clean shoes thoroughly", "Drill drainage holes in soles", "Fill with soil and plant succulents", "Add decorative paint if desired"],
       details: `Wash and dry old athletic shoes. Drill 3-4 small holes in the soles for drainage. Fill with potting soil and plant succulents, herbs, or small flowers. Arrange multiple shoes on a shelf or hang them on a wall for a quirky garden display. Great for balconies or patios!`,
       price: "₹150–₹400",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Planter",
+      img: "https://th.bing.com/th/id/R.f2557e443ad881a2063bacc8b529b18c?rik=ACOt9EeMa8OR4w&riu=http%3a%2f%2fwww.diyhowto.org%2fwp-content%2fuploads%2fDIY-Heel-Boots-Shoe-Planter-Instructions-20-DIY-Upcycled-Container-Gardening-Planters-Projects-DIYHowto.jpg&ehk=drNZijOsFV4SNnfljNU0Utd7kJqJ0vcP33iyPbFIetU%3d&risl=&pid=ImgRaw&r=0",
       video: "https://www.youtube.com/results?search_query=Shoe+Planter+DIY",
     },
     {
@@ -2033,7 +2033,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut shoes into strips", "Weave strips into a mat", "Attach hooks or loops", "Hang on wall or door"],
       details: `Cut old sneakers into long vertical strips. Braid or weave the strips into a flexible mat. Attach hooks or adhesive loops to the back. Hang on a wall, closet door, or inside a cabinet to organize scarves, belts, or charging cables. Durable and colorful!`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Hanging+Shoe+Organizer",
+      img: "https://i.pinimg.com/736x/bf/2e/21/bf2e211da5d7b7b66a5b088a8728ebd0.jpg",
       video: "https://www.youtube.com/results?search_query=Shoe+Organizer+DIY",
     },
     {
@@ -2041,7 +2041,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Arrange 2-3 shoes vertically", "Secure with rope or wire", "Line with weatherproof fabric", "Add cushion for seating"],
       details: `Stack 2-3 clean, sturdy shoes (e.g., boots or hiking shoes) vertically. Secure them with thick rope or metal wire. Line the interior with waterproof fabric and add a cushion. Perfect for entryways, garages, or small outdoor seating. Holds shoes *and* provides a seat!`,
       price: "₹100–₹250",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Storage+Bench",
+      img: "https://tse2.mm.bing.net/th/id/OIP.2M7Bscr-_IfdPu-MKFuxBgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Shoe+Storage+Bench+DIY",
     },
     {
@@ -2049,7 +2049,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut felt into squares", "Glue to shoe soles", "Trim excess", "Add decorative details"],
       details: `Cut squares of thick felt (4x4 inches). Glue them to the bottoms of clean, smooth-soled shoes (e.g., dress shoes or loafers). Trim edges for a snug fit. Decorate with paint, stencils, or fabric markers. Protect tables while showcasing your shoe collection.`,
       price: "₹30–₹80",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Coasters",
+      img: "https://tse2.mm.bing.net/th/id/OIP.DmeqjoznH7akw9-WRPb4gQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Shoe+Coasters+DIY",
     },
     {
@@ -2057,7 +2057,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Arrange 4-6 shoes in a circle", "Fill with soil and compost", "Plant herbs like basil or thyme", "Water regularly"],
       details: `Place several clean, flat-soled shoes (e.g., sandals or flip-flops) in a circle. Fill with nutrient-rich soil and plant herbs. The enclosed space creates a mini greenhouse effect, ideal for growing herbs even in dry climates. Move outdoors in summer for sunlight.`,
       price: "₹80–₹200",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Herb+Garden",
+      img: "https://www.yates.com.au/media/ideas-and-plans/How_to_create_a_Shoe_Garden/image.jpg",
       video: "https://www.youtube.com/results?search_query=Shoe+Herb+Garden+DIY",
     },
     {
@@ -2065,7 +2065,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Fill shoes with sand or beans for weight", "Paint or decorate", "Place on bookshelves"],
       details: `Empty the shoes and fill the toes with sand, beans, or pebbles for stability. Paint them in bold colors or add patterns. These weighted bookends keep books upright and add retro charm to shelves.`,
       price: "₹40–₹100",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Bookends",
+      img: "https://tse1.explicit.bing.net/th/id/OIP.HFr2g7BP-BtKEmuiLw1hrQHaFP?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Shoe+Bookends+DIY",
     },
     {
@@ -2073,7 +2073,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut a large shoe in half", "Drill entry hole", "Add perch and insulation", "Mount on tree or pole"],
       details: `Use a sturdy athletic shoe or boot. Cut it in half lengthwise. Drill a 1.5-inch hole for the entrance and add a small perch. Line the interior with straw or wood chips. Mount on a tree or fence. A cozy, whimsical home for birds!`,
       price: "₹60–₹150",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Birdhouse",
+      img: "https://th.bing.com/th/id/OIP.4dfPSav7PpZS7YCWv0eBlwHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Shoe+Birdhouse+DIY",
     },
     {
@@ -2081,7 +2081,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Arrange 10-20 shoes on a circular frame", "Add fairy lights or LED strips", "Hang from ceiling"],
       details: `Collect colorful shoes and arrange them on a large circular wire frame or hula hoop. Weave fairy lights or LED strips through them. Hang from the ceiling for a playful, eco-friendly lighting fixture. Perfect for kids' rooms or bohemian decor.`,
       price: "₹200–₹500",
-      img: "https://via.placeholder.com/600x400?text=Shoe+Chandelier",
+      img: "https://i.pinimg.com/originals/d6/02/b4/d602b43097eebc8a5b3434f9c798f747.jpg",
       video: "https://www.youtube.com/results?search_query=Shoe+Chandelier+DIY",
     },
   ],
@@ -2091,7 +2091,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut bottle in half", "Add drainage holes", "Fill with soil", "Plant herbs or flowers"],
       details: `Cut a 2-liter plastic bottle in half. Punch 3-4 drainage holes in the bottom. Fill with potting soil and plant herbs, succulents, or small flowers. The clear walls let you monitor plant health. Perfect for indoor or outdoor use!`,
       price: "₹30–₹80",
-      img: "https://via.placeholder.com/600x400?text=Plastic+Bottle+Planter",
+      img: "https://th.bing.com/th/id/OIP.4wfq4WsGtLe8Pci2RughNgHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Plastic+Bottle+Planter+DIY",
     },
     {
@@ -2099,7 +2099,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Collect 50+ CDs/DVDs", "Arrange in pattern on canvas", "Glue with heat-resistant adhesive", "Hang and add lighting"],
       details: `Gather scratched or unwanted discs. Arrange them in geometric patterns, flowers, or abstract designs on a canvas or board. Secure with strong adhesive. Add LED strip lighting behind it for a dazzling reflective effect. A conversation-starting eco-art piece!`,
       price: "₹100–₹300",
-      img: "https://via.placeholder.com/600x400?text=CD+Wall+Art",
+      img: "https://tse3.mm.bing.net/th/id/OIP.NTMkpSx2YW4MhnD3i0fhlQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=CD+Wall+Art+DIY",
     },
     {
@@ -2107,7 +2107,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Roll newspaper strips tightly", "Glue into box shape", "Add handles and lining", "Decorate with paint or stamps"],
       details: `Roll old newspapers into tight bundles. Glue them together to form cube or rectangular shapes. Add ribbon handles and line the interior with fabric or recycled paper. Seal with glue or mod podge. Customizable and biodegradable!`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Newspaper+Gift+Box",
+      img: "https://i.pinimg.com/originals/85/ea/c1/85eac129020a4b8f7af8ccc9f46bdff8.jpg",
       video: "https://www.youtube.com/results?search_query=Newspaper+Gift+Box+DIY",
     },
     {
@@ -2115,7 +2115,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut egg carton into cups", "Fill with soil and seeds", "Cover with plastic wrap", "Place in sunlight"],
       details: `Cut an egg carton into individual cups. Fill each with moist potting soil and plant 1-2 seeds. Cover with plastic wrap to retain moisture. Place in a sunny spot. Transplant seedlings once they grow! Ideal for starting tomatoes, peppers, or flowers.`,
       price: "₹20–₹60",
-      img: "https://via.placeholder.com/600x400?text=Egg+Carton+Seed+Starters",
+      img: "https://tse1.mm.bing.net/th/id/OIP.FiEo8EgATbEQNnQfsmM3bAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Egg+Carton+Seed+Starters",
     },
     {
@@ -2123,7 +2123,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Clean tin can", "Wrap with fabric", "Paint and decorate", "Fill with stationery"],
       details: `Reuse a small tin can (e.g., coffee can). Wrap the exterior with fabric or washi tape. Paint with chalkboard paint for labeling. Fill with pens, pencils, or makeup. A compact and stylish organizer for desks or vanity tables.`,
       price: "₹50–₹120",
-      img: "https://via.placeholder.com/600x400?text=Tin+Can+Pencil+Holder",
+      img: "https://th.bing.com/th/id/OIP.5CtY6yGb2FQAI6L4nISSmgHaGT?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Tin+Can+Pencil+Holder+DIY",
     },
     {
@@ -2131,7 +2131,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Clean bottle caps", "Glue magnets to backs", "Arrange on magnetic board", "Label with chalk"],
       details: `Collect bottle caps from recycled drinks. Attach small magnets to the backs. Arrange them on a magnetic board or fridge. Use chalk markers to write labels (e.g., "Coffee from Italy"). A colorful, reusable organizational tool.`,
       price: "₹40–₹100",
-      img: "https://via.placeholder.com/600x400?text=Bottle+Cap+Magnet+Board",
+      img: "https://tse1.mm.bing.net/th/id/OIP.BYkbB0ws7dbde9whXh-ZMQHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Bottle+Cap+Magnet+Board+DIY",
     },
     {
@@ -2139,7 +2139,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Cut fabric scraps into squares", "Layer and quilt", "Bind edges with bias tape", "Let dry"],
       details: `Save fabric remnants from old clothes or craft projects. Cut into 4x4-inch squares. Layer 3-4 squares with batting, quilt with simple stitches, and bind edges. These absorbent, colorful coasters protect surfaces and use up tiny scraps.`,
       price: "₹40–₹100",
-      img: "https://via.placeholder.com/600x400?text=Fabric+Scrap+Coasters",
+      img: "https://orangebettie.com/wp-content/uploads/2015/07/scrapfabriccoasters_orangebettie.jpg",
       video: "https://www.youtube.com/results?search_query=Fabric+Scrap+Coasters+DIY",
     },
     {
@@ -2147,7 +2147,7 @@ This soap dispenser turns a plastic bottle into a reusable, eco-friendly contain
       steps: ["Clean glass jar", "Add gravel and activated charcoal", "Plant small succulents", "Seal with lid or mesh"],
       details: `Wash a glass jar or vase. Layer small gravel and activated charcoal for drainage. Add succulents or air plants. Seal with a lid (poke holes for airflow) or cover with mesh. Create a low-maintenance desktop jungle!`,
       price: "₹50–₹150",
-      img: "https://via.placeholder.com/600x400?text=Glass+Jar+Terrarium",
+      img: "https://tse3.mm.bing.net/th/id/OIP.8ZR-eI2OC2G9iqQAt39zTAHaFO?rs=1&pid=ImgDetMain&o=7&rm=3",
       video: "https://www.youtube.com/results?search_query=Glass+Jar+Terrarium+DIY",
     },
   ],
